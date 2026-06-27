@@ -1,0 +1,111 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   index.css  —  Full reset for Kaabil platform
+   Replaces the Vite default template CSS entirely.
+   All design tokens, fonts, and component styles live in App.jsx's CSS string.
+   This file only handles the hard reset so nothing clips to a narrow container.
+───────────────────────────────────────────────────────────────────────────── */
+
+/* Universal box model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Full-width html and body — no centering, no max-width, no side margins */
+html {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  margin: 0 !important;      /* override any browser UA stylesheet */
+  padding: 0 !important;
+  background: #edecea;       /* matches the app background so no flash */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* #root must NOT be centered or width-capped — Vite template sets 1126px here */
+#root {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  border: none !important;
+  min-height: 100vh;
+  display: block !important;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* Reset headings — App.jsx applies DM Serif Display via its own CSS */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}
+
+p {
+  margin: 0;
+  padding: 0;
+}
+
+/* Reset buttons and inputs */
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  border: none;
+  outline: none;
+  background: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Reset links */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Reset lists */
+ul, ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Reset images */
+img, video, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Remove default focus rings (App.jsx handles accessibility focus if needed) */
+:focus-visible {
+  outline: 2px solid #1a1a1a;
+  outline-offset: 2px;
+}
+
+/* Smooth scrollbar on webkit */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border-radius: 0;
+}
